@@ -21,3 +21,11 @@ When transmart-load was defined as part of the docker container network that als
 `Password: <biomart_user>`
 
 As a workaround transmart-load (tmload) is currently defined on the 'host' network, using the host exposed port 5432 to talk to the the postgresql database.
+
+## Creating users within docker
+
+Users created within docker by default get uid 1000. Where this is a privileged user, that is the host system user they will be running as.
+
+For tomcat the container starts with an entrypoint script which creates the tomcat group and user, changes all tomcat directories to be owned by this user, and then launches tomcat. This allows variables to be defined to specify the uid and gid for the tomcat user and group.
+
+Where a host file is provided (e.g. DataSource.groovy and Config.groovy for transmart-app) that file is included in the tomcat directory chown path and will be owned in the docker volume by a host user with that uid and a host group with that gid (if they exist)
