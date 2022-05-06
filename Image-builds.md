@@ -9,4 +9,7 @@ To generate a single image, add to the docker-all.sh command line: app|db|load|r
 
 ## To update the images on hub.docker.com
 
-docker 
+docker login
+docker tag transmart-xx:latest transmartfoundation/transmart-xx:latest
+docker push transmartfoundation/transmart-xx
+
