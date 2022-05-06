@@ -1,4 +1,4 @@
-The transmart-docker project aims to provide a set of docker images for tranSMARt 19.1 onward.
+The transmart-docker project aims to provide a set of docker images for tranSMART 19.1 onward.
 
 The original code is from the eTRIKS project docker instances created in [the transmart-docker repo by Denny Verbeeck](https://github.com/dennyverbeeck/transmart-docker)
 
